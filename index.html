@@ -472,7 +472,27 @@
                     content: "Kategori: {NAMOBJ}"
                 }
             });
-
+            // Layer LP2B
+            const LP2B = new GeoJSONLayer({
+                url: "https://raw.githubusercontent.com/codemrc/KRA_RTR/refs/heads/main/Lp2b_Karanganyar.json",
+                title: "LP2B Kabupaten Karanganyar",
+                renderer: {
+                    type: "simple",
+                    symbol: {
+                        type: "simple-fill",
+                        color: [0, 128, 0, 0.2],  // Hijau dengan transparansi
+                        outline: {
+                            color: [0, 0, 0, 1], // Outline hitam
+                            width: 1
+                        }
+                    }
+                },
+                visible: true,
+                popupTemplate: {
+                    title: "LP2B",
+                    content: "Kategori: {Keterangan}"
+                }
+            });
             // Layer Lereng
             const lereng = new GeoJSONLayer({
                 url: "https://raw.githubusercontent.com/codemrc/KRA_RTR/main/lereng.json",
@@ -3084,6 +3104,7 @@ addCalculateZonesListener(HGU);
             map.add(PenggunaanTanah)
             map.add(LSD);
             map.add(LBS);
+            map.add(LP2B);
             map.add(RTRW);
             map.add(RDTR);
             
@@ -3092,7 +3113,7 @@ addCalculateZonesListener(HGU);
                 view: view,
                 listItemCreatedFunction: (event) => {
                 // Menyembunyikan layer LSD, kemampuanTanah, dan lereng dari LayerList
-                const hiddenLayers = [RDTR,LBS,LSD, PenggunaanTanah,kemampuanTanah, lereng,persilGroup,BidangPTP];
+                const hiddenLayers = [RDTR,LBS,LP2B,LSD, PenggunaanTanah,kemampuanTanah, lereng,persilGroup,BidangPTP];
                 if (hiddenLayers.includes(event.item.layer)) 
                     {event.item.visible = false;}
                 }
